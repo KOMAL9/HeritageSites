@@ -13,8 +13,21 @@ function SearchResults() {
     )
       .then((res) => res.json())
       .then((data) => {
+        const tajIndex = data.findIndex(
+          (site) => site.name === "Taj Mahal"
+        );
+      
+        const veniceIndex = data.findIndex(
+          (site) => site.name === "Venice and its Lagoon"
+        );
+      
+        if (tajIndex !== -1 && veniceIndex !== -1) {
+          [data[tajIndex], data[veniceIndex]] =
+            [data[veniceIndex], data[tajIndex]];
+        }
+      
         setSites(data);
-        setFilteredSites(data); // Initially show all sites
+        setFilteredSites(data);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
