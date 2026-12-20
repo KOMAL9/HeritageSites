@@ -1,4 +1,5 @@
 const express = require("express");
+
 const {
   getAllHeritageSites,
   getHeritageSiteById,
@@ -11,8 +12,11 @@ const router = express.Router();
 
 router.get("/", getAllHeritageSites);
 router.get("/:id", getHeritageSiteById);
-router.post("/", createHeritageSite);
-router.put("/:id", updateHeritageSite);
-router.delete("/:id", deleteHeritageSite);
+
+if (process.env.NODE_ENV !== "production") {
+  router.post("/", createHeritageSite);
+  router.put("/:id", updateHeritageSite);
+  router.delete("/:id", deleteHeritageSite);
+}
 
 module.exports = router;

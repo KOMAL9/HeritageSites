@@ -671,32 +671,7 @@ const sampleHeritageSites = [
           "The primary goal is to ensure the tower's long-term stability and prevent any further significant leaning."
         ]
       }
-      ,
-      {
-        name: "Nita Mukesh Ambani Cultural Centre (NMACC)",
-        location: "Mumbai, India",
-        type: "Cultural",
-        description:
-          "A state-of-the-art performing arts and cultural center showcasing Indian and global arts.",
-        scientific_importance:
-          "A hub for the promotion and preservation of Indian arts and culture.",
-        conservation_efforts:
-          "Focus on the preservation and display of traditional and modern art forms.",
-        images: [
-          "https://www.architectandinteriorsindia.com/cloud/2023/04/03/nita-mukesh-ambani-cultural-centre-facade-press-release-fullWidthMedia-19417002-fullWidthMedia-23905002-scaled.jpg"
-        ],
-        coordinates: { lat: 19.0760, lng: 72.8777 },
-        established_date: "2023",
-        recent_developments:
-          "The inauguration of the venue has brought significant cultural attention to Mumbai.",
-        tags: ["Performing Arts", "Cultural Hub", "Mumbai"],
-        moreInfo: [
-          "By providing a platform for traditional Indian arts, the NMACC contributes to the preservation and transmission of cultural knowledge.",
-          "The NMACC aims to foster interdisciplinary collaboration between artists, scientists, and other professionals. This can lead to new and innovative approaches to art and culture, as well as new ways of thinking about science and technology.",
-          "The NMACC has a strong focus on education and outreach. It offers a variety of programs for children, students, and adults, designed to promote an appreciation for the arts and culture.",
-          "Performing Arts: The NMACC's theaters host a variety of performances, including music, dance, and drama. Recent highlights include the India debut of the musical 'The Phantom of the Opera' and performances by renowned artists like Akram Khan."
-        ]
-      }
+     
       
     
   
@@ -708,9 +683,11 @@ const seedDB = async () => {
     await connectDB();
     console.log("✅ MongoDB Connected");
 
-    // Clear existing data
-    await HeritageSite.deleteMany({});
-    console.log("Existing data cleared.");
+    //This prevents accidentally deleting existing records
+    if (await HeritageSite.countDocuments() > 0) {
+      console.log("Database already contains data.");
+      return;
+    }
 
     // Insert data with validation
     for (const site of sampleHeritageSites) {
